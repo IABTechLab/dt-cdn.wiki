@@ -1,1 +1,1 @@
-Welcome to the dt-cdn wiki!
+Please see the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
