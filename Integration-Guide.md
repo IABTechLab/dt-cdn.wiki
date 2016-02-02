@@ -1,0 +1,195 @@
+## Background
+
+DigiTrust is designed to provide
+
+1. an anonymous, persistent and secure identifier for publishers and trusted third parties on all browser platforms, including those which do not support third party cookies by default
+2. publisher visibility and choice around ad blockers
+
+## Publisher Integration
+
+The reference version of the tag is available at `http://cdn.digitru.st/prod/v1/digitrust.js` or `https://cdn.digitru.st/prod/v1/digitrust.js`. Publishers are welcome to download this tag and host themselves. Note however that we frequently release new features which may require upgrading.
+
+The javascript tag is either added to the page as a `<script>` element
+
+```
+ <script src="//cdn.digitru.st/prod/v1/digitrust.js"></script>
+ <script type="text/javascript">
+  DigiTrust.initialize({
+    member: 'nQjyizbdyF',
+    site: "FL6whbX1IW",
+    adblocker: {
+      blockContent: false,
+      detectedCallback: function () { console.log('Ad blocker detected'); },
+       }
+     },
+     function (digiTrustResult) {
+       console.log(digiTrustResult);
+     });
+ </script>
+```
+
+Or programmatically added to the DOM
+
+```
+<script type="text/javascript">
+(function() {
+  var s, r, t;
+  r = false;
+  s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.src = "//cdn.digitru.st/prod/v1/digitrust.js";
+  s.onload = s.onreadystatechange = function() {
+    if ( !r && (!this.readyState || this.readyState == 'complete') )
+    {
+      r = true;
+      DigiTrust.initialize(
+      {
+       member: "nQjyizbdyF",
+       site: "FL6whbX1IW",
+       adblocker: {
+        blockContent: false,
+        detectedCallback: function () { console.log('Ad blocker detected'); },
+       }
+      },
+      function(digiTrustResult) {
+       console.log(digiTrustResult);
+      });
+    }
+  };
+  t = document.getElementsByTagName('script')[0];
+  t.parentNode.insertBefore(s, t);
+}());
+</script>
+```
+
+Behavior is exposed in the `DigiTrust.initialize` method:
+
+```
+DigiTrust.initialize = function (options, callback) {
+ ...
+};
+```
+
+### Parameters
+
+| Name | Description | Type | Required | Default | Example(s) |
+| ---- | ----------- | ---- | -------- | ------- | ---------- |
+| options.member | Unique member identifier | string | yes | n/a | nQjyizbdyF |
+| options.site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | FL6whbX1IW |
+| adblocker.blockContent | should content be blocked if an ad blocker is present | boolean | no | false | true, false |
+| adblocker.detectedCallback | callback in the event of an ad blocker | function | no | function() { alert("ad blocker detected"); } |
+
+
+## Third Party Integration
+
+```
+DigiTrust.getUser = function (options, callback) {
+ ...
+};
+```
+
+#### Parameters
+
+
+| Name | Description | Type | Required | Default | Example(s) |
+| ---- | ----------- | ---- | -------- | ------- | ---------- |
+| options.member | Unique member identifier | string | yes | n/a | h89wWpG06u |
+
+#### Return Value
+
+The return value is an IdentityResponse object. An Identity object is included if one can be read from publisher cookies.
+
+### Examples
+
+#### Synchronous
+
+```
+var identityResponse = DigiTrust.getUser( );
+```
+
+In this model, no callback function is provided, and if an identity is available via low-latency/synchronous methods, it is returned within the Identity Response object.
+
+#### Asynchronous
+
+```
+DigiTrust.getUser( { }, function(identityResponse) {
+});
+```
+
+In this example a callback function is provided. The behavior is to provide an Identity Response object to the callback after communicating with the digitru.st hosted invisible iframe.
+
+## Objects
+
+### Identity
+
+An Identity object is the primary container for attributes persisted within the browser.
+
+#### Attributes
+
+| Name | Description | Type | Always Provided | Example(s) |
+| ---- | ----------- | ---- | --------------- | ---------- |
+| **id** | Unique device identifier | 64-bit hex-encoded integer (string) | no | 1c7f11fa5d3129fa |
+| **privacy** | Device privacy settings | Privacy object | yes | See the Privacy object below |
+
+#### Example
+
+```
+{
+ "id":"1c7f11fa5d3129fa",
+ "privacy":
+  {
+   "optout": false
+  }
+}
+```
+
+#### ID Values
+
+The `id` field is produced in the browser approximately with
+
+```
+var id = "";
+var buffer = new Uint32Array(2);
+crypto.getRandomValues(buffer);
+for (var i in buffer) {
+ id = id + buffer[i].toString(16);
+}
+```
+
+Note that
+* this is intended to provide 64 bits of entropy
+* values may exceed Long.MAX_VALUE in java (it is unsigned) or similar constructs in other languages
+
+### Privacy
+
+The Privacy object includes all privacy related settings attached to a given device.
+
+#### Attributes
+
+| Name | Description | Type | Always Provided | Example(s) |
+| ---- | ----------- | ---- | --------------- | ---------- |
+| optout | whether or not the user has opted out | boolean | yes | false,true |
+| consent | Explicit or implicit consent to tracking | object | no | |
+| consent.time | Timestamp of last notification | long | no | 1384560195256 |
+
+#### Example
+
+```
+{
+ "optout": false,
+ "consent": {
+  "time": 1384560195256
+ }
+}
+```
+
+### Identity Response
+
+An identity response object is provided in the `initialize()` callback.
+
+#### Attributes
+
+| Name | Description | Type | Always Provided | Example(s) |
+| ---- | ----------- | ---- | --------------- | ---------- |
+| success | Indicator of success or failure | boolean | yes | true, false |
+| identity | The persisted device identity | Identity object | no | See below |
