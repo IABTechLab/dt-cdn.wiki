@@ -197,8 +197,7 @@ An identity response object is provided in the `initialize()` callback.
 ### DigiTrust Opt Out
 
 An API for third parties (partners) to communicate an opt-out into the system. 
-
-Full DigiTrust Opt Out flow. Partner is responsible for verifying that they indeed requested an opt out (e.g. setting a 1 minute timeout for receiving optouts from DT for a certain user). The point of this flow is for a partner to call DT.optOut, the DT iframe wants to verify the partner is indeed a partner by sending a public-key encrypted string. Partner decrypts it on the server and sends solution back to the iframe, iframe says "ok" and sets optout cookie.
+*Warning: Partner is responsible for verifying that they indeed requested an opt out (e.g. setting a 1 minute timeout for receiving opt-outs from DT for a certain user), the partner's "decrypting" server MUST not be fooled by malicious requests.*
 
 
 #### Client Functions
@@ -208,7 +207,7 @@ DigiTrust.optOutSol(options, callback);
 ```
 
 #### Client Flow & Sample Implementation
-Partner (owning DigiTrust private key) uses DigiTrust.optOut to receive a challenge (a public-key encrypted string) from DigiTrust.
+Partner (owning DigiTrust private key) uses DigiTrust.optOut to receive a challenge (a public-key encrypted string) from DigiTrust. Partner solves challenge on their own server, and uses DigiTrust.optOutSolution to verify their own identity with DigiTrust (since partner owns private key, and can solve the challenge), and fully opts out the user.
 ```
 DigiTrust.optOut({}, function(optOutResponse){
     if (optOutResponse.success) {
@@ -219,9 +218,11 @@ DigiTrust.optOut({}, function(optOutResponse){
             if (optOutSolutionResponse.success) {
                 console.log('User has been opted out');
             } else {
-                console.log('OptOut Error', optOutSolutionResponse.errorMessage);
+                console.log('OptOutSolution Error', optOutSolutionResponse.errorMessage);
             }
         });
+    } else {
+        console.log('OptOut Error', optOutResponse.errorMessage);
     }
 });
 ```
