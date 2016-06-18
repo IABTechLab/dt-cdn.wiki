@@ -193,3 +193,35 @@ An identity response object is provided in the `initialize()` callback.
 | ---- | ----------- | ---- | --------------- | ---------- |
 | success | Indicator of success or failure | boolean | yes | true, false |
 | identity | The persisted device identity | Identity object | no | See below |
+
+### DigiTrust Opt Out
+
+An API for third parties (partners) to communicate an opt-out into the system. 
+
+Full DigiTrust Opt Out flow. Partner is responsible for verifying that they indeed requested an opt out (e.g. setting a 1 minute timeout for receiving optouts from DT for a certain user). The point of this flow is for a partner to call DT.optOut, the DT iframe wants to verify the partner is indeed a partner by sending a public-key encrypted string. Partner decrypts it on the server and sends solution back to the iframe, iframe says "ok" and sets optout cookie.
+
+
+#### Client Functions
+```
+DigiTrust.optOut(options, callback);
+DigiTrust.optOutSol(options, callback);
+```
+
+#### Client Flow & Sample Implementation
+Partner (owning DigiTrust private key) uses DigiTrust.optOut to receive a challenge (a public-key encrypted string) from DigiTrust.
+```
+DigiTrust.optOut({}, function(optOutResponse){
+    if (optOutResponse.success) {
+        // (1) Partner calls their own API to decrypt "optOutResponse.challenge"
+        var decryptedChallengeString = Your3rdPartyDecryptAPI(optOutResponse.challenge);
+        // (2) Partner sends solution back to DigiTrust for verification
+        DigiTrust.optOutSolution({ solution: decryptedChallengeString}, function(optOutSolutionResponse){
+            if (optOutSolutionResponse.success) {
+                console.log('User has been opted out');
+            } else {
+                console.log('OptOut Error', optOutSolutionResponse.errorMessage);
+            }
+        });
+    }
+});
+```
