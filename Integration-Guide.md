@@ -78,6 +78,12 @@ DigiTrust.initialize = function (options, callback) {
 | options.site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | FL6whbX1IW |
 | adblocker.blockContent | should content be blocked if an ad blocker is present | boolean | no | false | true, false |
 | adblocker.detectedCallback | callback in the event of an ad blocker | function | no | function() { alert("ad blocker detected"); } |
+| adblocker.userMessage | adblock detection popup text | string | no | "Did you know advertising pays for this brilliant content?" } |
+| adblocker.popupFontColor | adblock detection popup font color | string | no | function() { alert("ad blocker detected"); } |
+| adblocker.popupBackgroundColor | adblock detection popup background color | string | no | function() { alert("ad blocker detected"); } |
+| adblocker.logoSrc | adblock detection popup partner logo | string | no | function() { alert("ad blocker detected"); } |
+| adblocker.logoText | adblock detection popup partner name | string | no | function() { alert("ad blocker detected"); } |
+| adblocker.pictureSrc | adblock detection popup custom picture | string | no | function() { alert("ad blocker detected"); } |
 
 
 ## Third Party Integration
