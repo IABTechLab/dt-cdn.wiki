@@ -79,11 +79,11 @@ DigiTrust.initialize = function (options, callback) {
 | adblocker.blockContent | should content be blocked if an ad blocker is present | boolean | no | false | true, false |
 | adblocker.detectedCallback | callback in the event of an ad blocker | function | no | n/a | function() { alert("ad blocker detected"); } |
 | adblocker.userMessage | adblock detection popup text | string | no | n/a | "Did you know advertising pays for this brilliant content?" } |
-| adblocker.popupFontColor | adblock detection popup font color | string | no | n/a | "#FFFFFF" |
-| adblocker.popupBackgroundColor | adblock detection popup background color | string | no | n/a | "#FFFFFF" |
-| adblocker.logoSrc | adblock detection popup partner logo | string | no | n/a | "https://website.com/logo.png" |
-| adblocker.logoText | adblock detection popup partner name | string | no | n/a | "The Partner Group" |
-| adblocker.pictureSrc | adblock detection popup custom picture | string | no | n/a | "https://website.com/picture.png" |
+| adblocker.popupFontColor | adblock detection popup font color | string | no | n/a | #FFFFFF |
+| adblocker.popupBackgroundColor | adblock detection popup background color | string | no | n/a | #FFFFFF |
+| adblocker.logoSrc | adblock detection popup partner logo | string | no | n/a | https://website.com/logo.png |
+| adblocker.logoText | adblock detection popup partner name | string | no | n/a | The Partner Group |
+| adblocker.pictureSrc | adblock detection popup custom picture | string | no | n/a | https://website.com/picture.png |
 
 
 ## Third Party Integration
