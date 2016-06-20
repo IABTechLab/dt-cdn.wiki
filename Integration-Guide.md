@@ -78,7 +78,7 @@ DigiTrust.initialize = function (options, callback) {
 | options.site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | FL6whbX1IW |
 | adblocker.blockContent | should content be blocked if an ad blocker is present | boolean | no | false | true, false |
 | adblocker.detectedCallback | callback in the event of an ad blocker | function | no | n/a | function() { alert("ad blocker detected"); } |
-| adblocker.userMessage | adblock detection popup text | string | no | n/a | "Did you know advertising pays for this brilliant content?" } |
+| adblocker.userMessage | adblock detection popup text | string | no | n/a | "Did you know advertising pays for this brilliant content?" |
 | adblocker.popupFontColor | adblock detection popup font color | string | no | n/a | #FFFFFF |
 | adblocker.popupBackgroundColor | adblock detection popup background color | string | no | n/a | #FFFFFF |
 | adblocker.logoSrc | adblock detection popup partner logo | string | no | n/a | https://website.com/logo.png |
