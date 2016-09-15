@@ -137,7 +137,7 @@ An Identity object is the primary container for attributes persisted within the 
 
 | Name | Description | Type | Always Provided | Example(s) |
 | ---- | ----------- | ---- | --------------- | ---------- |
-| **id** | Unique device identifier | 64-bit unsigned integer which is RSA encrypted and hex encoded (string) | no | I4BqU1pVJzFNx56C2oA5XQm4msH6DL6+Cuahq8li7arKdK6Tmn4XonA5EunPpwi/M4XRdo6KbFErcCgAAoDu8KjX1cCTzdDcvaXRHgj3a+fHxxSNFjMDf77SHpYq3Gr1/RwYa+Ddo1JgYFB1cCP5Yw6nOSMQnKhFX3suC1YWIql6GCZT/pyEl5XlA2jS/DkiTQnviKdMcBs4dJbsngyzPMsAsC6XaghM6HwL4PoKjA5OeIl0HOWfBnDyj9QQUVxAk3SBy3zuqcPwANFvywMtB9xKw4smldVwhGcRXy+3+QbiYcGC7IuWP0kehpkjhpzUPh4YmI/upYTZpfW8qea6nw== |
+| **id** | Unique device identifier | 64-bit unsigned integer which is hex encoded, encrypted via RSA and base-64 encoded (string) | no | I4BqU1pVJzFNx56C2oA5XQm4msH6DL6+Cuahq8li7arKdK6Tmn4XonA5EunPpwi/M4XRdo6KbFErcCgAAoDu8KjX1cCTzdDcvaXRHgj3a+fHxxSNFjMDf77SHpYq3Gr1/RwYa+Ddo1JgYFB1cCP5Yw6nOSMQnKhFX3suC1YWIql6GCZT/pyEl5XlA2jS/DkiTQnviKdMcBs4dJbsngyzPMsAsC6XaghM6HwL4PoKjA5OeIl0HOWfBnDyj9QQUVxAk3SBy3zuqcPwANFvywMtB9xKw4smldVwhGcRXy+3+QbiYcGC7IuWP0kehpkjhpzUPh4YmI/upYTZpfW8qea6nw== |
 | **privacy** | Device privacy settings | Privacy object | yes | See the Privacy object below |
 
 #### Example
