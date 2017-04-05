@@ -1,9 +1,10 @@
 ## Background
 
-DigiTrust is designed to provide
+DigiTrust is designed to provide an anonymous, persistent and secure identifier for publishers and trusted third parties on all browser platforms, including those which do not support third party cookies by default.
 
-1. an anonymous, persistent and secure identifier for publishers and trusted third parties on all browser platforms, including those which do not support third party cookies by default
-2. publisher visibility and choice around ad blockers
+The mechanism by which we acquire a cookie is to use javascript to _rewrite links_ to send a redirect through the digitru.st domain, which provides a first party context in the browser for a cookie write. Note that this only occurs once within the cookie lifetime - subsequent page views after the redirect (on any publisher domain) will not require or cause a redirect.
+
+Even on browsers which support third party cookies the id is only generated within the redirect cycle.
 
 ## Publisher Integration
 
