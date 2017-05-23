@@ -1,6 +1,6 @@
 # DigiTrust Apps
 
-**Note that this is in draft.**
+**Note that this is a draft spec.**
 
 ## Overview
 
