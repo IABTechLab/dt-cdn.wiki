@@ -15,18 +15,13 @@ The javascript tag is either added to the page as a `<script>` element
 ```
  <script src="//cdn.digitru.st/prod/v1/digitrust.js"></script>
  <script type="text/javascript">
-  DigiTrust.initialize({
-    member: 'nQjyizbdyF',
-    site: "FL6whbX1IW",
-    adblocker: {
-      detection: true,
-      blockContent: false,
-      detectedCallback: function () { console.log('Ad blocker detected'); },
-       }
+   DigiTrust.initialize({
+       member: 'nQjyizbdyF',
+       site: "FL6whbX1IW",
      },
      function (digiTrustResult) {
        console.log(digiTrustResult);
-     });
+   });
  </script>
 ```
 
@@ -44,15 +39,9 @@ Or programmatically added to the DOM
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
       r = true;
-      DigiTrust.initialize(
-      {
-       member: "nQjyizbdyF",
-       site: "FL6whbX1IW",
-       adblocker: {
-        detection: true,
-        blockContent: false,
-        detectedCallback: function () { console.log('Ad blocker detected'); },
-       }
+      DigiTrust.initialize( {
+        member: "nQjyizbdyF",
+        site: "FL6whbX1IW",
       },
       function(digiTrustResult) {
        console.log(digiTrustResult);
@@ -79,16 +68,6 @@ DigiTrust.initialize = function (options, callback) {
 | ---- | ----------- | ---- | -------- | ------- | ---------- |
 | options.member | Unique member identifier | string | yes | n/a | nQjyizbdyF |
 | options.site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | FL6whbX1IW |
-| adblocker.detection | should adblock detection run | boolean | no | false | true, false |
-| adblocker.blockContent | should content be blocked if an ad blocker is present | boolean | no | false | true, false |
-| adblocker.detectedCallback | callback in the event of an ad blocker | function | no | n/a | function() { alert("ad blocker detected"); } |
-| adblocker.userMessage | adblock detection popup text | string | no | n/a | "Did you know advertising pays for this brilliant content?" |
-| adblocker.popupFontColor | adblock detection popup font color | string | no | n/a | #FFFFFF |
-| adblocker.popupBackgroundColor | adblock detection popup background color | string | no | n/a | #FFFFFF |
-| adblocker.logoSrc | adblock detection popup partner logo | string | no | n/a | https://website.com/logo.png |
-| adblocker.logoText | adblock detection popup partner name | string | no | n/a | The Partner Group |
-| adblocker.pictureSrc | adblock detection popup custom picture | string | no | n/a | https://website.com/picture.png |
-
 
 ## Third Party Integration
 
