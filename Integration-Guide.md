@@ -8,12 +8,12 @@ Even on browsers which support third party cookies the id is only generated with
 
 ## Publisher Integration
 
-The reference version of the tag is available at `http://cdn.digitru.st/prod/v1/digitrust.js` or `https://cdn.digitru.st/prod/v1/digitrust.js`. Publishers are welcome to download this tag and host themselves. Note however that we frequently release new features which may require upgrading.
+The reference version of the tag is available at `http://cdn.digitru.st/prod/1.1.0/digitrust.js` or `https://cdn.digitru.st/prod/1.1.0/digitrust.js`. Publishers are welcome to download this tag and host themselves. Note however that we frequently release new features which may require upgrading.
 
 The javascript tag is either added to the page as a `<script>` element
 
 ```
- <script src="//cdn.digitru.st/prod/v1/digitrust.js"></script>
+ <script src="//cdn.digitru.st/prod/1.1.0/digitrust.js"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
        member: 'nQjyizbdyF',
@@ -34,7 +34,7 @@ Or programmatically added to the DOM
   r = false;
   s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = "//cdn.digitru.st/prod/v1/digitrust.js";
+  s.src = "//cdn.digitru.st/prod/1.1.0/digitrust.js";
   s.onload = s.onreadystatechange = function() {
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
