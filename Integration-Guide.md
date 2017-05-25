@@ -8,7 +8,7 @@ Even on browsers which support third party cookies the id is only generated with
 
 ## Publisher Integration
 
-The reference version of the tag is available at `http://cdn.digitru.st/prod/1.1.0/digitrust.js` or `https://cdn.digitru.st/prod/1.1.0/digitrust.js`. Publishers are welcome to download this tag and host themselves. Note however that we frequently release new features which may require upgrading.
+The reference version of the tag is available at `http://cdn.digitru.st/prod/1.1.0/digitrust.js`, `https://cdn.digitru.st/prod/1.1.0/digitrust.js`, or (recommended) `//cdn.digitru.st/prod/1.1.0/digitrust.js`.
 
 The javascript tag is either added to the page as a `<script>` element
 
