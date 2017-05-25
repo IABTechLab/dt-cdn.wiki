@@ -158,17 +158,12 @@ The Privacy object includes all privacy related settings attached to a given dev
 | Name | Description | Type | Always Provided | Example(s) |
 | ---- | ----------- | ---- | --------------- | ---------- |
 | optout | whether or not the user has opted out | boolean | yes | false,true |
-| consent | Explicit or implicit consent to tracking | object | no | |
-| consent.time | Timestamp of last notification | long | no | 1384560195256 |
 
 #### Example
 
 ```
 {
- "optout": false,
- "consent": {
-  "time": 1384560195256
- }
+ "optout": false
 }
 ```
 
