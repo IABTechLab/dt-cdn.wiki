@@ -13,7 +13,9 @@ The reference version of the tag is available at `http://cdn.digitru.st/prod/1.1
 The javascript tag is either added to the page as a `<script>` element
 
 ```
- <script src="//cdn.digitru.st/prod/1.1.0/digitrust.js"></script>
+ <script src="//cdn.digitru.st/prod/1.1.0/digitrust.js"
+         integrity="sha384-HGLzMpI2HNF+iNAgvn4+ja4sf0Xj85AhaN+bAqqUTeQvQyXR7UuG9eG2lvLxmHII"
+         crossorigin="anonymous"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
        member: 'nQjyizbdyF',
@@ -53,6 +55,12 @@ Or programmatically added to the DOM
 }());
 </script>
 ```
+
+### Subresource Integrity
+
+Note that the recommend integration via `<script>` tag includes [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes, which guarantee (on browsers which support SRI) that the browser will not execute if the contents have changed. This is intended to allow publishers to test and deploy a specific version with confidence that it will not change.
+
+### Behaviors
 
 Behavior is exposed in the `DigiTrust.initialize` method:
 
