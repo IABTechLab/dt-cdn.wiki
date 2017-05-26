@@ -58,7 +58,7 @@ Or programmatically added to the DOM
 
 ### Subresource Integrity
 
-Note that the recommend integration via `<script>` tag includes [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes, which guarantee (on browsers which support SRI) that the browser will not execute if the contents have changed. This is intended to allow publishers to test and deploy a specific version with confidence that it will not change.
+Note that the recommend integration via `<script>` tag includes [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes, which guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow publishers to test and deploy a specific version with confidence that it will not change.
 
 ### Behaviors
 
