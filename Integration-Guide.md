@@ -13,16 +13,15 @@ The reference version of the tag is available at `http://cdn.digitru.st/prod/1.1
 The javascript tag is either added to the page as a `<script>` element
 
 ```
- <script src="//cdn.digitru.st/prod/1.1.0/digitrust.js"
-         integrity="sha384-HGLzMpI2HNF+iNAgvn4+ja4sf0Xj85AhaN+bAqqUTeQvQyXR7UuG9eG2lvLxmHII"
+ <script src="https://cdn.digitru.st/prod/1.3.0/digitrust.js"
+         integrity="sha384-sfw5dGcnisqTKoN5iS7aiCi6p4aCtkFiVUfReCh77XYnwqBpWCJ+3MRZ8RLX6T7R"
          crossorigin="anonymous"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
        member: 'nQjyizbdyF',
-       site: "FL6whbX1IW",
+       site: "FL6whbX1IW"
      },
      function (digiTrustResult) {
-       console.log(digiTrustResult);
    });
  </script>
 ```
@@ -36,7 +35,7 @@ Or programmatically added to the DOM
   r = false;
   s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = "//cdn.digitru.st/prod/1.1.0/digitrust.js";
+  s.src = "https://cdn.digitru.st/prod/1.3.0/digitrust.js";
   s.onload = s.onreadystatechange = function() {
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
@@ -126,7 +125,7 @@ An Identity object is the primary container for attributes persisted within the 
 | Name | Description | Type | Always Provided | Example(s) |
 | ---- | ----------- | ---- | --------------- | ---------- |
 | **id** | Unique device identifier | 64 bits of crypto-quality random data, base-64 encoded, encrypted via RSA and base-64 encoded (again) (string) | no | cBJ1bz5YDROPuB9LWHyZvL83UThTzFx7VXdS+V1E2H1zogB3USRT4ao3bq0mg311DDM6yW9R1dbUCxTsc5NNb03yxZDN7Za75s3EychyihLG08ZQ0ox4jnYPYw4iD3Q4xkKmhJbpHb4Yl6gPa9GmzINBQz9dWFvG97aV3K0Fn458ZXPQ46r5GUpi3aiIXyBe3nXL7eDGjzjxawxcJPGdF8ctqAxWJVg7/9RdRvz/robgXylKpOpbB/dv9dzhb64PnEBS4nv0ng/AEnmrfWSlmhmtkX1l58h/fAv8kUVn1430ylZwD0ixf5Nd/uzHHAtclZyoCVUGt8MjySeHGXCNZA== |
-| **keyv** | Key version used to encrypt the id | integer | yes | 1 |
+| **keyv** | Key version used to encrypt the id | integer | yes | 4 |
 | **privacy** | Device privacy settings | Privacy object | yes | See the Privacy object below |
 
 #### Example
@@ -185,36 +184,3 @@ An identity response object is provided in the `initialize()` callback.
 | ---- | ----------- | ---- | --------------- | ---------- |
 | success | Indicator of success or failure | boolean | yes | true, false |
 | identity | The persisted device identity | Identity object | no | See below |
-
-### DigiTrust Opt Out
-
-An API for third parties (partners) to communicate an opt-out into the system. 
-*Warning: Partner is responsible for verifying that they indeed requested an opt out (e.g. setting a 1 minute timeout for receiving opt-outs from DT for a certain user), the partner's "decrypting" server MUST not be fooled by malicious requests.*
-
-
-#### Client Functions
-```
-DigiTrust.optOut(options, callback);
-DigiTrust.optOutSol(options, callback);
-```
-
-#### Client Flow & Sample Implementation
-Partner (owning DigiTrust private key) uses DigiTrust.optOut to receive a challenge (a public-key encrypted string) from DigiTrust. Partner solves challenge on their own server, and uses DigiTrust.optOutSolution to verify their own identity with DigiTrust (since partner owns private key, and can solve the challenge), and fully opts out the user.
-```
-DigiTrust.optOut({}, function(optOutResponse){
-    if (optOutResponse.success) {
-        // (1) Partner calls their own API to decrypt "optOutResponse.challenge"
-        var decryptedChallengeString = Your3rdPartyDecryptAPI(optOutResponse.challenge);
-        // (2) Partner sends solution back to DigiTrust for verification
-        DigiTrust.optOutSolution({ solution: decryptedChallengeString}, function(optOutSolutionResponse){
-            if (optOutSolutionResponse.success) {
-                console.log('User has been opted out');
-            } else {
-                console.log('OptOutSolution Error', optOutSolutionResponse.errorMessage);
-            }
-        });
-    } else {
-        console.log('OptOut Error', optOutResponse.errorMessage);
-    }
-});
-```
