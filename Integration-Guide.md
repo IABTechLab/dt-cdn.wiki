@@ -4,8 +4,6 @@ DigiTrust is designed to provide an anonymous, persistent and secure identifier 
 
 The mechanism by which we acquire a cookie is to use javascript to _rewrite links_ to send a redirect through the digitru.st domain, which provides a first party context in the browser for a cookie write. Note that this only occurs once within the cookie lifetime - subsequent page views after the redirect (on any publisher domain) will not require or cause a redirect.
 
-Even on browsers which support third party cookies the id is only generated within the redirect cycle.
-
 ## Publisher Integration
 
 The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1.3.0/digitrust.js`.
