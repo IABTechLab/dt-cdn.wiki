@@ -20,7 +20,7 @@ The javascript tag is either added to the page as a `<script>` element
        site: "FL6whbX1IW"
      },
      function (digiTrustResult) {
-   });
+     });
  </script>
 ```
 
