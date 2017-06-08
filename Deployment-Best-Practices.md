@@ -31,7 +31,7 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
 
 ```
 <html>
- <body>
+ <body id="body-id">
   <script src="https://cdn.digitru.st/prod/1.3.2/digitrust.js"
     integrity="sha384-ebTQsQVmjAVXFLDiwgSiYWUB8iODuQEto7MI1Jzvx533CV9s+2a520G6BcfGoHmU"
     crossorigin="anonymous"></script>
@@ -40,8 +40,8 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
        member: 'nQjyizbdyF',
        site: "FL6whbX1IW"
      },
-     function (result) {
-       if ((result.success) && (!result.identity.privacy.optout)) {
+     function (r) {
+       if ((r.success) && (!r.identity.privacy.optout)) {
          var elem = document.createElement("img");
          elem.setAttribute(
            "src",
@@ -49,7 +49,7 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
              + "?dtid=" + encodeURIComponent(result.identity.id));
          elem.setAttribute("height", "0");
          elem.setAttribute("width", "0");
-         document.getElementById("body").appendChild(elem);
+         document.getElementById("body-id").appendChild(elem);
        }
      });
   </script>
