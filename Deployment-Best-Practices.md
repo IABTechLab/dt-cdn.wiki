@@ -21,7 +21,7 @@ In this approach, an ad tech provider deploys an invisible iframe broadly over t
 
 #### Example
 
-First an iframe would be broadly deployed across the publisher base using existing user sync infrastructure.
+First an iframe would be broadly deployed across the publisher base using existing user sync infrastructure. We recommend applying a frequency cap on this iframe of no more than once per day (as well as a slow ramp up).
 
 ```
 <iframe width="0" height="0" src="https://cdn.exchange.com/user-sync/digitrust.html></iframe>
