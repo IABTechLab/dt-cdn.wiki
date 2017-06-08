@@ -27,7 +27,7 @@ First an iframe would be broadly deployed across the publisher base using existi
 <iframe width="0" height="0" src="https://cdn.exchange.com/user-sync/digitrust.html></iframe>
 ```
 
-The contents of this iframe would simply look for a DigiTrust identity and either (a) push into an existing user storage system; or (b) write into a cookie .
+The contents of this iframe would simply look for a DigiTrust identity and either (a) push into an existing user storage system; or (b) write into a cookie (using javascript), which would be in the ad tech provider's cookie space (because of the iframe domain) and subsequently readable at targeting time.
 
 ```
 <html>
@@ -41,12 +41,13 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
        site: "FL6whbX1IW"
      },
      function (r) {
-       if ((r.success) && (!r.identity.privacy.optout)) {
+       if (r.success) {
          var elem = document.createElement("img");
          elem.setAttribute(
            "src",
            "https://sync.exchange.com/provider/digitrust/"
-             + "?dtid=" + encodeURIComponent(result.identity.id));
+             + "?dtid=" + encodeURIComponent(r.identity.id)
+             + "&dtoptout=" + r.identity.privacy.optout);
          elem.setAttribute("height", "0");
          elem.setAttribute("width", "0");
          document.getElementById("body-id").appendChild(elem);
