@@ -27,12 +27,14 @@ First an iframe would be broadly deployed across the publisher base using existi
 <iframe width="0" height="0" src="https://cdn.exchange.com/user-sync/digitrust.html></iframe>
 ```
 
-The contents of this iframe would simply look for a DigiTrust identity and push into an existing user storage system.
+The contents of this iframe would simply look for a DigiTrust identity and either (a) push into an existing user storage system; or (b) write into a cookie .
 
 ```
 <html>
  <body>
-  <script src="https://cdn.digitru.st/prod/1.3.2/digitrust.js" integrity="sha384-ebTQsQVmjAVXFLDiwgSiYWUB8iODuQEto7MI1Jzvx533CV9s+2a520G6BcfGoHmU" crossorigin="anonymous"></script>
+  <script src="https://cdn.digitru.st/prod/1.3.2/digitrust.js"
+    integrity="sha384-ebTQsQVmjAVXFLDiwgSiYWUB8iODuQEto7MI1Jzvx533CV9s+2a520G6BcfGoHmU"
+    crossorigin="anonymous"></script>
   <script type="text/javascript">
    DigiTrust.initialize({
        member: 'nQjyizbdyF',
@@ -41,7 +43,10 @@ The contents of this iframe would simply look for a DigiTrust identity and push 
      function (result) {
        if ((result.success) && (!result.identity.privacy.optout)) {
          var elem = document.createElement("img");
-         elem.setAttribute("src", "https://sync.exchange.com/provider/digitrust/");
+         elem.setAttribute(
+           "src",
+           "https://sync.exchange.com/provider/digitrust/"
+             + "?dtid=" + encodeURIComponent(result.identity.id));
          elem.setAttribute("height", "0");
          elem.setAttribute("width", "0");
          document.getElementById("body").appendChild(elem);
