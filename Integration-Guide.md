@@ -16,7 +16,7 @@ The javascript tag is either added to the page as a `<script>` element
    crossorigin="anonymous"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
-       member: 'nQjyizbdyF',
+       member: "nQjyizbdyF",
        site: "FL6whbX1IW"
      },
      function (digiTrustResult) {
@@ -33,14 +33,14 @@ Or programmatically added to the DOM
   r = false;
   s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = "https://cdn.digitru.st/prod/1.3.3/digitrust.js";
+  s.src = 'https://cdn.digitru.st/prod/1.3.3/digitrust.js';
   s.onload = s.onreadystatechange = function() {
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
       r = true;
       DigiTrust.initialize( {
-        member: "nQjyizbdyF",
-        site: "FL6whbX1IW",
+        member: 'nQjyizbdyF',
+        site: 'FL6whbX1IW',
       },
       function(digiTrustResult) {
        console.log(digiTrustResult);
