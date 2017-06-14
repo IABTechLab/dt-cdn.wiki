@@ -71,8 +71,9 @@ DigiTrust.initialize = function (options, callback) {
 
 | Name | Description | Type | Required | Default | Example(s) |
 | ---- | ----------- | ---- | -------- | ------- | ---------- |
-| options.member | Unique member identifier | string | yes | n/a | nQjyizbdyF |
-| options.site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | FL6whbX1IW |
+| member | Unique member identifier | string | yes | n/a | "nQjyizbdyF" |
+| site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | "FL6whbX1IW" |
+| sample | Random sample rate at which behavior(s) should be enabled | float value between 0 and 1 | no | 1 | 0.25 |
 
 ## Third Party Integration
 
@@ -87,7 +88,7 @@ DigiTrust.getUser = function (options, callback) {
 
 | Name | Description | Type | Required | Default | Example(s) |
 | ---- | ----------- | ---- | -------- | ------- | ---------- |
-| options.member | Unique member identifier | string | yes | n/a | h89wWpG06u |
+| member | Unique member identifier | string | yes | n/a | h89wWpG06u |
 
 #### Return Value
 
