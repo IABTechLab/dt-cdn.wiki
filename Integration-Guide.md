@@ -8,7 +8,7 @@ The mechanism by which we acquire a cookie is to use javascript to _rewrite link
 
 The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1.3.3/digitrust.min.js`.
 
-The javascript tag is added to the page as a `<script>` element directly, using a CMS/tag manager, or programmatically in javascript. This should execute _before_ any ad serving, allowing for ad tech platform to access the DigiTrust ID.
+The javascript tag is added to the page as a `<script>` element directly, using a CMS/tag manager, or programmatically in javascript. This should execute _before_ any ad serving, allowing for ad tech platforms to access the DigiTrust ID via API.
 
 ```
  <script src="https://cdn.digitru.st/prod/1.3.3/digitrust.min.js"
