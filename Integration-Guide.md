@@ -157,6 +157,13 @@ Note that
 * values may exceed Long.MAX_VALUE in java (it is unsigned) or similar constructs in other languages
 * this value is RSA-encrypted at all times outside of the digitru.st cookie space
 
+#### ID Versions
+
+The `version` field is intended to allow for changes in ID size and encodings. The following versions have been in production in some form or another.
+
+* 1: Like version 2 but with a bug in encoding which resulted in excessive length of encoded values. Very limited production usage.
+* 2: 64 bits of random data, base-64 encoded |
+
 ### Privacy
 
 The Privacy object includes all privacy related settings attached to a given device.
