@@ -6,13 +6,13 @@ The mechanism by which we acquire a cookie is to use javascript to _rewrite link
 
 ## Publisher Integration
 
-The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1.4.0/digitrust.min.js`.
+The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1.4.1/digitrust.min.js`.
 
 The javascript tag is added to the page as a `<script>` element directly, using a CMS/tag manager, or programmatically in javascript. This should execute _before_ any ad serving, allowing for ad tech platforms to access the DigiTrust ID via API.
 
 ```
- <script src="https://cdn.digitru.st/prod/1.4.0/digitrust.min.js"
-   integrity="sha384-CDeZlt8DjA4gN8+TPQFpvs6rRQ46ReodC4hmDJ7vP7O/Nw2hE+wf8pgexnsvPibD"
+ <script src="https://cdn.digitru.st/prod/1.4.1/digitrust.min.js"
+   integrity="sha384-9y9lei3P7w4mrqzefx6GYn3QhvB9SnixzWGb2PL55HvXTou+OxOpkcp8wElnJhvb"
    crossorigin="anonymous"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
@@ -33,7 +33,7 @@ Or programmatically added to the DOM
   r = false;
   s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = 'https://cdn.digitru.st/prod/1.4.0/digitrust.min.js';
+  s.src = 'https://cdn.digitru.st/prod/1.4.1/digitrust.min.js';
   s.onload = s.onreadystatechange = function() {
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
