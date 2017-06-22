@@ -2,7 +2,7 @@
 
 DigiTrust is designed to provide an anonymous, persistent and secure identifier for publishers and trusted third parties on all browser platforms, including those which do not support third party cookies by default.
 
-The mechanism by which we acquire a cookie is to use javascript to _rewrite links_ to send a redirect through the digitru.st domain, which provides a first party context in the browser for a cookie write. Note that this only occurs once within the cookie lifetime - subsequent page views after the redirect (on any publisher domain) will not require or cause a redirect.
+The mechanism by which we acquire a cookie is to use javascript to _rewrite links_ to send a redirect through the digitru.st domain, which provides a first party context in the browser for a cookie write. Note that (1) this only occurs once within the cookie lifetime - subsequent page views after the redirect (on any publisher domain) will not require or cause a redirect; and (2) this only occurs on platforms or devices which do not support third party cookies.
 
 ## Publisher Integration
 
@@ -132,7 +132,7 @@ An Identity object is the primary container for attributes persisted within the 
 
 ```
 {
- "id":"Vb0YJIxTMJV4W0GHRdJ3MwyiOVYJjYEgc2QYdBSG+48eThEDnz45f9/d3oVw3l4PvucuLvgSsZbTCYIIUas635/ORnpentSP6eNt/aPCg/0366FjICCj8Q/zNI+GmhFvl0IB12t2+s+rOxxoSi+XuItLUyPHpw7oUz30JJHUMTH7qylDXdRQEG2a1ofFzEaxd4SBmKyQwXaSm3HC4lmFdsXJjJhkQItGJhybdHGVggd74mll63USLrTOnGJWGyynTNdnr9dYUXRIys3pSiLFam6HjbSpyy9YCf5O0D2b2ViJ3Or72mlV2i0bQFN2uGI+ZBDrYn9GjB1jNHCwbhwppw==",
+ "id":"Y4SEEda7hs8Bh4j7WIxyxMvzMz1OGj/Cbg9EiveEwK0ctK3Aj0Gi/VMpNJFY/4MT61lxVb2qVkYr9MDl4j/YegqZOmAwQm+Y6b6hCzyMYUslbnKvCLjTSVWdqR3oaId8avgwwILH/eE/Qp6azONQideye28VlzIllzWRUIIlA7miCbXaMVaBBKWmbkGKjoL8aCMsOy+l3u35yLHO8CyoeGl2fgwtafVFbN2TkwoBZQpdtdT2csOXa/jpQ+8DnKCv0ux+6GhCddhbXPOMWg30/23Q7QmdmATLiA/xiPRYIFmAViRheF32J1g9oLmRGrXRrlzqYgPyI1M/t5FzFnByBA==",
  "keyv": 1,
  "version": 2,
  "privacy":
@@ -156,6 +156,21 @@ Note that
 * this is intended to provide 64 bits of entropy
 * values may exceed Long.MAX_VALUE in java (it is unsigned) or similar constructs in other languages
 * this value is RSA-encrypted at all times outside of the digitru.st cookie space
+
+In un-encrypted form this can be represented as a byte array
+```
+[86, 74, 43, 84, 106, 114, 106, 104, 110, 118, 85, 61]
+```
+
+Or a 64 bit integer
+```
+6217829877101521512
+```
+
+However the canonical form of the ID is the base-64 encoded version.
+```
+VJ+TjrjhnvU=
+```
 
 #### ID Versions
 
