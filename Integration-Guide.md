@@ -56,11 +56,11 @@ Or programmatically added to the DOM
 </script>
 ```
 
-### Subresource Integrity
+### Semantic Versioning and Subresource Integrity
 
 Note that the recommended integration via `<script>` tag points to a "major release" version at `/prod/1/digitrust.min.js`. This path is subject to (non-breaking) changes as DigiTrust fixes bugs, adds minor features, etc.
 
-Alternatively publishers and platforms can link to a specific minor release at a path like `/prod/1.4.2/digitrust.min.js` (which will not change), and may also include [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes. SRI provides the guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow DigiTrust members to test and deploy a specific version with confidence that it will not change.
+Alternatively publishers and platforms can link to a specific minor release at a path like `/prod/1.4.2/digitrust.min.js` (the contents of which will not change), and may also include [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes. SRI provides the guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow DigiTrust members to test and deploy a specific version with confidence that it will not change.
 
 A tool like [SRI hash generator](https://www.srihash.org/) may be used to generate the appropriate hash value for the `integrity` attribute in an SRI deployment:
 
@@ -72,7 +72,7 @@ A tool like [SRI hash generator](https://www.srihash.org/) may be used to genera
 
 The cost of linking to a specific minor version is that from time to time we may ask (possibly very urgently) that you upgrade to a new version for specific bug fixes.
 
-### Behaviors
+### API Behaviors
 
 Behavior is exposed in the `DigiTrust.initialize` method:
 
