@@ -11,14 +11,12 @@ The mechanism by which we acquire a cookie is to use javascript to _rewrite link
 
 ## Publisher Integration
 
-The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1.4.2/digitrust.min.js`.
+The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1/digitrust.min.js`.
 
 The javascript tag is added to the page as a `<script>` element directly, using a CMS/tag manager, or programmatically in javascript. This should execute _before_ any ad serving, allowing for ad tech platforms to access the DigiTrust ID via API.
 
 ```
- <script src="https://cdn.digitru.st/prod/1.4.2/digitrust.min.js"
-   integrity="sha384-QyBkJN6yTqecZUuBeQXIB7s63fvsHRX6RTDTjNki8dTo4a6UxwOw6689PmyIcozV"
-   crossorigin="anonymous"></script>
+ <script src="https://cdn.digitru.st/prod/1/digitrust.min.js"></script>
  <script type="text/javascript">
    DigiTrust.initialize({
        member: "nQjyizbdyF",
@@ -38,7 +36,7 @@ Or programmatically added to the DOM
   r = false;
   s = document.createElement('script');
   s.type = 'text/javascript';
-  s.src = 'https://cdn.digitru.st/prod/1.4.2/digitrust.min.js';
+  s.src = 'https://cdn.digitru.st/prod/1/digitrust.min.js';
   s.onload = s.onreadystatechange = function() {
     if ( !r && (!this.readyState || this.readyState == 'complete') )
     {
@@ -60,7 +58,19 @@ Or programmatically added to the DOM
 
 ### Subresource Integrity
 
-Note that the recommend integration via `<script>` tag includes [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes, which guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow publishers to test and deploy a specific version with confidence that it will not change.
+Note that the recommended integration via `<script>` tag points to a "major release" version at `/prod/1/digitrust.min.js`. This path is subject to (non-breaking) changes as DigiTrust fixes bugs, adds minor features, etc.
+
+Alternatively publishers and platforms can link to a specific minor release at a path like `/prod/1.4.2/digitrust.min.js` (which will not change), and may also include [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes. SRI provides the guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow DigiTrust members to test and deploy a specific version with confidence that it will not change.
+
+A tool like [SRI hash generator](https://www.srihash.org/) may be used to generate the appropriate hash value for the `integrity` attribute in an SRI deployment:
+
+```
+ <script src="https://cdn.digitru.st/prod/1.4.2/digitrust.min.js"
+         integrity="sha384-QyBkJN6yTqecZUuBeQXIB7s63fvsHRX6RTDTjNki8dTo4a6UxwOw6689PmyIcozV"
+         crossorigin="anonymous"></script>
+```
+
+The cost of linking to a specific minor version is that from time to time we may ask (possibly very urgently) that you upgrade to a new version for specific bug fixes.
 
 ### Behaviors
 
