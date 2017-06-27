@@ -7,6 +7,8 @@ IDs are produced in the browser using [Web Crypto API](https://developer.mozilla
 VJ+TjrjhnvU=
 ```
 
+See the [ID encryption](https://github.com/digi-trust/dt-cdn/wiki/ID-encryption) page for more details about how IDs are produced and shared.
+
 ## Publisher Integration
 
 The (current) reference version of the tag is available at `https://cdn.digitru.st/prod/1/digitrust.min.js`.
