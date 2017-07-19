@@ -20,7 +20,7 @@ var identityResponse = DigiTrust.getUser({
   "member": "PUBLISHER_DIGITRUST_MEMBER_ID"
 });
 if (identityResponse && identityResponse.success) {
-  pbjs.digiTrustID=identityResponse;
+  pbjs.digiTrustId=identityResponse;
 }
 ```
 
