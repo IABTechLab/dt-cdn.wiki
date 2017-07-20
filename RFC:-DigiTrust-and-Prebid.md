@@ -14,7 +14,8 @@ cat digitrust.min.js build/dist/prebid.js > build/dist/prebid_digitrust.js
 ```
 DigiTrust.initialize({
   member: "PUBLISHER_DIGITRUST_MEMBER_ID",
-  site: "PUBLISHER_DIGITRUST_SITE_ID"
+  site: "PUBLISHER_DIGITRUST_SITE_ID",
+  redirects: true
 });
 var identityResponse = DigiTrust.getUser({
   "member": "PUBLISHER_DIGITRUST_MEMBER_ID"
@@ -23,5 +24,7 @@ if (identityResponse && identityResponse.success) {
   pbjs.digiTrustId=identityResponse;
 }
 ```
+
+Note that the `redirects` flag may be set to `false` in order to disable the link-rewriting behavior to acquire a first party cookie context.
 
 5. The combined Prebid/DigiTrust file is now ready to follow your normal acceptance process.
