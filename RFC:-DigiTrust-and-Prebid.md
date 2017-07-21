@@ -25,6 +25,6 @@ if (identityResponse && identityResponse.success) {
 }
 ```
 
-**Note** that the `redirects` flag may be set to `false` in order to disable the link-rewriting behavior to acquire a first party cookie context.
+**Note** that the `redirects` option to `DigiTrust.initialize()` may be set to `false` in order to disable the link-rewriting behavior to acquire a first party cookie context.
 
 5. The combined Prebid/DigiTrust file is now ready to follow your normal acceptance process.
