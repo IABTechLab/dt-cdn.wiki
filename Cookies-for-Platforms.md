@@ -8,7 +8,7 @@ Note that the object described here represents the "private" cookie exposed only
 
 ### Encoding
 
-The object encoded within this cookie is wrapped in multiple layers for maximum compatibility of encoding. It is:
+The object encoded within this cookie is wrapped in multiple layers for maximum compatibility with web browsers and cookie encoding. It is:
 
 1. JSON encoded
 2. Base-64 encoded
@@ -90,11 +90,11 @@ The `version` field is intended to allow for changes in ID size and encodings. T
 
 ### Examples
 
-A minimal (opt out) identity object is the following.
+A minimal (opt out) identity object consists of the following.
 ```
 {
  "id":null,
- "keyv":0,
+ "version":2,
  "privacy": {
   "optout": true
  }
@@ -103,10 +103,10 @@ A minimal (opt out) identity object is the following.
 
 Which encodes to the following browser cookie.
 ```
-eyJpZCI6bnVsbCwia2V5diI6MCwicHJpdmFjeSI6eyJvcHRvdXQiOnRydWV9fQ%3D%3D
+eyJpZCI6bnVsbCwidmVyc2lvbiI6MiwicHJpdmFjeSI6eyJvcHRvdXQiOnRydWV9fQ%3D%3D
 ```
 
-A more typical identity cookie includes a non-null `id` value and `false` for `privacy.optout`.
+A more typical identity object includes a non-null `id` value and `false` for `privacy.optout`.
 ```
 {
  "id":"qCj9pfSbEug=",
@@ -121,3 +121,12 @@ Which is encoded as the following.
 ```
 eyJpZCI6InFDajlwZlNiRXVnPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
 ```
+
+### Guidelines
+
+The following basic guidelines are provided for platforms using CNAME DNS delegation.
+
+1. Ensure that deserialization will not break if new attributes are introduced to the Identity Object.
+2. Identity cookies should only be created and written to the browser when no existing cookie is present.
+3. A cryptographically secure source of random data should be used to produce ID values. In java for example, `SecureRandom` should be used rather than `java.util.Random`.
+4. Platforms will take responsibility to ensure compatibility via a test suite tbd.
