@@ -1,0 +1,110 @@
+### Context
+
+A single cookie named `DigiTrust.v1.identity` is used to encode the anonymous DigiTrust identifier and associated data. The attributes of this object are described below.
+
+This cookie is written to the `.digitru.st` domain. While it is not expected, it is possible to see another cookie of the same name written to a `.digitru.st` subdomain such as `cdn.digitru.st`. Care should be token to read both cookies when this occurs and choose appropriately.
+
+Note that the object described here represents the "private" cookie exposed only to platform members via CNAME DNS delegation. It differs from the "public" cookie and Identity Object described in the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
+
+### Encoding
+
+The object encoded within this cookie is wrapped in multiple layers for maximum compatibility.
+
+1. JSON encoded
+2. Base-64 encoded
+3. URL encoded
+
+In javascript, the following code is used to encode this cookie.
+```
+encodeURIComponent(btoa(JSON.stringify(object)))
+```
+
+And the following to decode.
+```
+JSON.parse(atob(decodeURIComponent(value)))
+```
+
+### Identity Object
+
+#### Attributes
+
+| Name | Description | Type | Always Provided | Example(s) |
+| ---- | ----------- | ---- | --------------- | ---------- |
+| **id** | Unique device identifier | 64 bits of crypto-quality random data, base-64 encoded (string) | no | VJ+TjrjhnvU= |
+| **version** | ID version | integer | yes | 2 |
+| **privacy** | Privacy settings | Privacy object | yes | Currently on **privacy.optout** |
+| **privacy.optout** | Opt out state | boolean | yes | false |
+
+#### Example
+
+```
+{
+ "id":"jyEB2UHSjLo=",
+ "version": 2,
+ "privacy":
+  {
+   "optout": false
+  }
+}
+```
+
+This will take the following value when encoded as the `DigiTrust.v1.Identity` cookie.
+```
+eyJpZCI6Imp5RUIyVUhTakxvPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
+```
+
+#### ID Values
+
+The `id` field is produced in the browser approximately with
+```
+var buffer = new Uint8Array(8);
+crypto.getRandomValues(buffer);
+return arrayBufferToBase64String(buffer);
+```
+
+Note that
+* this is intended to provide 64 bits of entropy
+* values may exceed Long.MAX_VALUE in java or similar constructs in other languages
+* this value should be encrypted at all times outside of the digitru.st cookie space
+
+The **canonical representation** of this ID is the base-64 encoded string version.
+```
+jyEB2UHSjLo=
+```
+
+Other possible representations include
+
+| Type | Value |
+| ---- | ----- |
+| byte array | `[-113, 33, 1, -39, 65, -46, -116, -70]` |
+| 64 bit signed integer | `-5004393905660026481` |
+| 64 bit hex encoded integer | `ba8cd241d901218f` |
+
+All of these may used as _internal_ representations for data storage. However for all purposes of data exchange or other communication, the canonical (string) representation should be used: `jyEB2UHSjLo=`.
+
+#### ID Versions
+
+The `version` field is intended to allow for changes in ID size and encodings. The following versions have been in production in some form or another.
+
+* 1: did not see production usage.
+* 2: 64 bits of random data, base-64 encoded.
+
+### Examples
+
+A minimal (opt out) identity object is the following.
+```
+{
+ "id":null,
+ "keyv":0,
+ "privacy": {
+  "optout":true
+ }
+}
+```
+
+Which encodes to the following browser cookie.
+```
+eyJpZCI6bnVsbCwia2V5diI6MCwicHJpdmFjeSI6eyJvcHRvdXQiOnRydWV9fQ%3D%3D
+```
+
+A more typical identity cookie consists
