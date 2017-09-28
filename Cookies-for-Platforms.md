@@ -32,7 +32,7 @@ JSON.parse(atob(decodeURIComponent(value)))
 | ---- | ----------- | ---- | --------------- | ---------- |
 | **id** | Unique device identifier | 64 bits of crypto-quality random data, base-64 encoded (string) | no | VJ+TjrjhnvU= |
 | **version** | ID version | integer | yes | 2 |
-| **privacy** | Privacy settings | Privacy object | yes | Currently on **privacy.optout** |
+| **privacy** | Privacy settings | Privacy object | yes | Currently only **privacy.optout** |
 | **privacy.optout** | Opt out state | boolean | yes | false |
 
 #### Example
