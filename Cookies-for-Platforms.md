@@ -4,22 +4,22 @@ A single cookie named `DigiTrust.v1.identity` is used to encode the anonymous Di
 
 This cookie is written to the `.digitru.st` domain. While it is not expected, it is possible to see another cookie of the same name written to a `.digitru.st` subdomain such as `cdn.digitru.st`. Care should be token to read both cookies when this occurs and choose appropriately.
 
-Note that the object described here represents the "private" cookie exposed only to platform members via CNAME DNS delegation. It differs from the "public" cookie and Identity Object described in the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
+Note that the object described here represents the "private" cookie exposed only to platform members via CNAME DNS delegation. It differs in important ways from the "public" cookie and Identity Object which is described in the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
 
 ### Encoding
 
-The object encoded within this cookie is wrapped in multiple layers for maximum compatibility.
+The object encoded within this cookie is wrapped in multiple layers for maximum compatibility of encoding. It is:
 
 1. JSON encoded
 2. Base-64 encoded
 3. URL encoded
 
-In javascript, the following code is used to encode this cookie.
+In javascript, the following code is used to encode the cookie.
 ```
 encodeURIComponent(btoa(JSON.stringify(object)))
 ```
 
-And the following to decode.
+And the following is used to decode.
 ```
 JSON.parse(atob(decodeURIComponent(value)))
 ```
@@ -55,7 +55,7 @@ eyJpZCI6Imp5RUIyVUhTakxvPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
 
 #### ID Values
 
-The `id` field is produced in the browser approximately with
+When produced in the browser the `id` field is generated with approximately the following code using a WebCrypto API for random data.
 ```
 var buffer = new Uint8Array(8);
 crypto.getRandomValues(buffer);
@@ -80,13 +80,12 @@ Other possible representations include
 | 64 bit signed integer | `-5004393905660026481` |
 | 64 bit hex encoded integer | `ba8cd241d901218f` |
 
-All of these may used as _internal_ representations for data storage. However for all purposes of data exchange or other communication, the canonical (string) representation should be used: `jyEB2UHSjLo=`.
+All of these may used as _internal_ representations for data storage. However for all purposes of data exchange or other communication such as RTB bid requests, the canonical (string) representation should be used: `jyEB2UHSjLo=`.
 
 #### ID Versions
 
-The `version` field is intended to allow for changes in ID size and encodings. The following versions have been in production in some form or another.
+The `version` field is intended to allow for changes in ID size and encodings. The following versions have seen production usage in some form or another.
 
-* 1: did not see production usage.
 * 2: 64 bits of random data, base-64 encoded.
 
 ### Examples
@@ -97,7 +96,7 @@ A minimal (opt out) identity object is the following.
  "id":null,
  "keyv":0,
  "privacy": {
-  "optout":true
+  "optout": true
  }
 }
 ```
@@ -107,4 +106,18 @@ Which encodes to the following browser cookie.
 eyJpZCI6bnVsbCwia2V5diI6MCwicHJpdmFjeSI6eyJvcHRvdXQiOnRydWV9fQ%3D%3D
 ```
 
-A more typical identity cookie consists
+A more typical identity cookie includes a non-null `id` value and `false` for `privacy.optout`.
+```
+{
+ "id":"qCj9pfSbEug=",
+ "version":2,
+ "privacy": {
+  "optout": false
+ }
+}
+```
+
+Which is encoded as the following.
+```
+eyJpZCI6InFDajlwZlNiRXVnPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
+```
