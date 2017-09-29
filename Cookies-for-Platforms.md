@@ -128,5 +128,5 @@ The following basic guidelines are provided for platforms using CNAME DNS delega
 
 1. Ensure that deserialization will not break if new attributes are introduced to the Identity Object.
 2. Identity cookies should only be created and written to the browser when no existing cookie is present.
-3. A cryptographically secure source of random data should be used to produce ID values. In java for example, `SecureRandom` should be used rather than `java.util.Random`.
+3. A high quality source of random data should be used to produce ID values.
 4. Platforms will take responsibility to ensure compatibility via a test suite tbd.
