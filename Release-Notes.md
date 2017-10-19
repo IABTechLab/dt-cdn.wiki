@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.4.3 | October 19, 2017 | [#35](https://github.com/digi-trust/dt-cdn/issues/35),[#37](https://github.com/digi-trust/dt-cdn/issues/37) | Minify all prod js assets, squash redirects where href='#' |
 | 1.4.2 | June 22, 2017 | [#34](https://github.com/digi-trust/dt-cdn/issues/34) | Removed unused code |
 | 1.4.1 | June 22, 2017 | [#32](https://github.com/digi-trust/dt-cdn/issues/32) | ID encoding bug |
 | 1.4.0 | June 21, 2017 | [#30](https://github.com/digi-trust/dt-cdn/issues/30), [#31](https://github.com/digi-trust/dt-cdn/issues/31) | Fix ID encoding, added a version field |
