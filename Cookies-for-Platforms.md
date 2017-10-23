@@ -6,7 +6,7 @@ This cookie is written to the `.digitru.st` domain. While it is not expected, it
 
 Note that the object described here represents the "private" cookie exposed only to platform members via CNAME DNS delegation. It differs in important ways from the "public" cookie and Identity Object which is described in the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
 
-The lifetime of new cookies is expected to be five years.
+The lifetime of new cookies is expected to be five years including leap years, or at most 1,830 days.
 
 ### Encoding
 
