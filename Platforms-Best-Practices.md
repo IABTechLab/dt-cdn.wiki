@@ -1,8 +1,9 @@
-Ad tech platforms have approximately three methods in which to integrate DigiTrust as an identity provider.
+Ad tech platforms have approximately four methods in which to integrate DigiTrust as an identity provider.
 
 1. Spawn the DigiTrust javascript as part of an ad tag, and either synchronously or asynchronously call `getUser()`. See the [integration guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide) for guidance on how to do this.
 2. Rely on publishers to host and deploy the primary javascript, and call `DigiTrust.getUser()` if the `DigiTrust` namespace is present. We recommend the synchronous version of `getUser()` - which relies exclusively on cookies in the publisher domain - for low latency reads.
-3. Integrate into user sync systems as an iframe to push DigiTrust identity into platform cookies or other user storage. This approach is detailed below.
+3. Work with DigiTrust to receive a DNS CNAME for a subdomain of .digitru.st to gain direct access to read and write identity cookies. See the [Cookies for Platforms](https://github.com/digi-trust/dt-cdn/wiki/Cookies-for-Platforms) page for background on this approach.
+4. Integrate into user sync systems as an iframe to push DigiTrust identity into platform cookies or other user storage. This approach is detailed below.
 
 ### User Sync
 
