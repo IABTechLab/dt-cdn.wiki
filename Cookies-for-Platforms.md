@@ -34,6 +34,7 @@ JSON.parse(atob(decodeURIComponent(value)))
 | ---- | ----------- | ---- | --------------- | ---------- |
 | **id** | Unique device identifier | 64 bits of crypto-quality random data, base-64 encoded (string) | no | VJ+TjrjhnvU= |
 | **version** | ID version | integer | yes | 2 |
+| **producer** | Member ID responsible for creating this cookie | string | no | 1CrsdUNAo6 |
 | **privacy** | Privacy settings | Privacy object | yes | Currently only **privacy.optout** |
 | **privacy.optout** | Opt out state | boolean | yes | false |
 
@@ -43,6 +44,7 @@ JSON.parse(atob(decodeURIComponent(value)))
 {
  "id":"jyEB2UHSjLo=",
  "version": 2,
+ "producer": "1CrsdUNAo6",
  "privacy":
   {
    "optout": false
@@ -52,7 +54,7 @@ JSON.parse(atob(decodeURIComponent(value)))
 
 This will take the following value when encoded as the `DigiTrust.v1.Identity` cookie.
 ```
-eyJpZCI6Imp5RUIyVUhTakxvPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
+eyJpZCI6Imp5RUIyVUhTakxvPSIsInZlcnNpb24iOjIsInByb2R1Y2VyIjoiMUNyc2RVTkFvNiIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
 ```
 
 #### ID Values
@@ -111,8 +113,9 @@ eyJpZCI6bnVsbCwidmVyc2lvbiI6MiwicHJpdmFjeSI6eyJvcHRvdXQiOnRydWV9fQ%3D%3D
 A more typical identity object includes a non-null `id` value and `false` for `privacy.optout`.
 ```
 {
- "id":"qCj9pfSbEug=",
- "version":2,
+ "id": "qCj9pfSbEug=",
+ "version": 2,
+ "producer": "1CrsdUNAo6",
  "privacy": {
   "optout": false
  }
@@ -121,7 +124,7 @@ A more typical identity object includes a non-null `id` value and `false` for `p
 
 Which is encoded as the following.
 ```
-eyJpZCI6InFDajlwZlNiRXVnPSIsInZlcnNpb24iOjIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
+eyJpZCI6InFDajlwZlNiRXVnPSIsInZlcnNpb24iOjIsInByb2R1Y2VyIjoiMUNyc2RVTkFvNiIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
 ```
 
 ### Guidelines
