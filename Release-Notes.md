@@ -2,7 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-| 1.5.0 | October 26, 2017 | [#38](https://github.com/digi-trust/dt-cdn/issues/38),[#39](https://github.com/digi-trust/dt-cdn/issues/39) | Add producer attribute, chrome error |
+| 1.5.0 | October 26, 2017 | [#38](https://github.com/digi-trust/dt-cdn/issues/38),[#39](https://github.com/digi-trust/dt-cdn/issues/39) | Add producer attribute, squash chrome crypto error |
 | 1.4.3 | October 19, 2017 | [#35](https://github.com/digi-trust/dt-cdn/issues/35),[#37](https://github.com/digi-trust/dt-cdn/issues/37) | Minify all prod js assets, squash redirects where href='#' |
 | 1.4.2 | June 22, 2017 | [#34](https://github.com/digi-trust/dt-cdn/issues/34) | Removed unused code |
 | 1.4.1 | June 22, 2017 | [#32](https://github.com/digi-trust/dt-cdn/issues/32) | ID encoding bug |
