@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.1 | November 7, 2017 | [#40](https://github.com/digi-trust/dt-cdn/issues/40) | Bug fix causing decryption errors on chrome |
 | 1.5.0 | October 26, 2017 | [#38](https://github.com/digi-trust/dt-cdn/issues/38),[#39](https://github.com/digi-trust/dt-cdn/issues/39) | Add producer attribute, squash chrome crypto error |
 | 1.4.3 | October 19, 2017 | [#35](https://github.com/digi-trust/dt-cdn/issues/35),[#37](https://github.com/digi-trust/dt-cdn/issues/37) | Minify all prod js assets, squash redirects where href='#' |
 | 1.4.2 | June 22, 2017 | [#34](https://github.com/digi-trust/dt-cdn/issues/34) | Removed unused code |
