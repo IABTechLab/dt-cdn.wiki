@@ -2,7 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-| 1.5.3 | November 28, 2017 | [#43](https://github.com/digi-trust/dt-cdn/issues/43) | Prototype support for encryption on chrome/http content |
+| 1.5.3 | November 28, 2017 | [#43](https://github.com/digi-trust/dt-cdn/issues/43) | Prototype support for encryption on chrome/http content. Enabled at 0.01% |
 | 1.5.2 | November 16, 2017 | [#41](https://github.com/digi-trust/dt-cdn/issues/41),[#42](https://github.com/digi-trust/dt-cdn/issues/42) | Do not redirect on chrome/http, fix IE relative links |
 | 1.5.1 | November 7, 2017 | [#40](https://github.com/digi-trust/dt-cdn/issues/40) | Bug fix causing decryption errors on chrome |
 | 1.5.0 | October 26, 2017 | [#38](https://github.com/digi-trust/dt-cdn/issues/38),[#39](https://github.com/digi-trust/dt-cdn/issues/39) | Add producer attribute, squash chrome crypto error |
