@@ -65,14 +65,14 @@ Alternatively publishers and platforms can link to a specific minor release at a
 A tool like [SRI hash generator](https://www.srihash.org/) may be used to generate the appropriate hash value for the `integrity` attribute in an SRI deployment:
 
 ```
- <script src="https://cdn.digitru.st/prod/1.4.3/digitrust.min.js"
-         integrity="sha384-06lXDC3q0Gs+9YhZP8TWt8zl2JZq+hwZ3xLwVhlzsy8GRZMSWMEuiPuwhwvuYi4p"
+ <script src="https://cdn.digitru.st/prod/1.5.4/digitrust.min.js"
+         integrity="sha384-ORESZI2Wl4oA1cjHBOKKVPM5vVfO5i0sne0bvmFNPk2Tje0ApPEDPJUEcyOrZ5Jd"
          crossorigin="anonymous"></script>
 ```
 
 The cost of linking to a specific minor version is that from time to time we may ask (possibly very urgently) that you upgrade to a new version for specific bug fixes.
 
-**Critical**: note that in order to use SRI you _must_ link to a specific minor version (`/prod/1.4.3/digitrust.min.js` as in the example immediately above) rather than to a major version (such as `/prod/1/digitrust.min.js`) as the major version release is subject to change.
+**Critical**: note that in order to use SRI you _must_ link to a specific minor version (`/prod/1.5.4/digitrust.min.js` as in the example immediately above) rather than to a major version (such as `/prod/1/digitrust.min.js`) as the major version release is subject to change.
 
 ### API Behaviors
 
