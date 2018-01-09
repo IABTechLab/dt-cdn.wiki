@@ -1,5 +1,22 @@
 ## Bid Request
 
+### OpenRTB 2.X
+
+Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field must be unencrypted and only sent to known DigiTrust members in good standing. The un-encrypted construction is generally preferred.
+
+```
+{
+ ...
+ "user":{
+  "ext":{
+   "digitrust": {
+     "id": "oIB0sw9b77k="
+    }
+  }
+ }
+}
+```
+
 ```
 {
  ...
