@@ -2,9 +2,9 @@
 
 ### OpenRTB 2.X
 
-Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field must be unencrypted and only sent to known DigiTrust members in good standing.
+Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field should be unencrypted and may only be sent to known DigiTrust members in good standing.
 
-The un-encrypted construction is generally preferred.
+The unencrypted construction is generally preferred.
 
 ```
 {
