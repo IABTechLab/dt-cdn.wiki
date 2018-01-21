@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.5 | January 21, 2018 | [#45](https://github.com/digi-trust/dt-cdn/issues/45) | Pub tag usability fix |
 | 1.5.4 | November 29, 2017 |  | Increase sample rate on [#43](https://github.com/digi-trust/dt-cdn/issues/43) from 0.0001 to 0.001 |
 | 1.5.3 | November 28, 2017 | [#43](https://github.com/digi-trust/dt-cdn/issues/43) | Prototype support for encryption on chrome/http content. Enabled at 0.01% |
 | 1.5.2 | November 16, 2017 | [#41](https://github.com/digi-trust/dt-cdn/issues/41),[#42](https://github.com/digi-trust/dt-cdn/issues/42) | Do not redirect on chrome/http, fix IE relative links |
