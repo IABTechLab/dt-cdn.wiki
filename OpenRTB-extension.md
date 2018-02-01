@@ -2,9 +2,9 @@
 
 ### OpenRTB 2.X
 
-Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field should be unencrypted and may only be sent to known DigiTrust members in good standing.
+The unencrypted construction (first, below) is generally preferred.
 
-The unencrypted construction is generally preferred.
+Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field should be unencrypted and may only be sent to known DigiTrust members in good standing.
 
 ```
 {
@@ -26,7 +26,7 @@ The unencrypted construction is generally preferred.
   "ext":{
    "digitrust": {
      "id": "RlKOeWr2qQbFFrsiV3Yk6a2xT/cjnOHBMuWixkoHrrO80SVWnNUYCE2bkUc4B43FGBhRXRpuqDTdaheXyGXhDI1iAbf065lN96EMeIbEW4dymXj4iTcY3hrLh/tVhjEgQ59PJd7ENk3Ru+F+47qkLNDvPkluVAadGjINk5uZoSHwcUJd9taWJu0S4z+votoxDSH8RPtc6lDOcYsMnWFnGr+iNGkQXMt7FK7DgL2jF0JTKGozTJGVWKlXCN8zXiRBp/Y409uHgLLIXQQC4B+TcVX/wh0/xZGcR5/mW2GmgIEG/N0b5oWsepmIWvOao3fl8m+HJH43gCkJaCOzhY3abw==",
-     "keyv": 1
+     "keyv": 4
     }
   }
  }
@@ -34,6 +34,10 @@ The unencrypted construction is generally preferred.
 ```
 
 ### OpenRTB 3.0
+
+OpenRTB 3.0 provides a standardized container for "extended" identity objects identified by the owner.
+
+The expectation is that only un-encrypted ID values will be passed in ORTB 3 implementations.
 
 ```
 {
