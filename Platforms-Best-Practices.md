@@ -1,13 +1,17 @@
 Ad tech platforms have approximately four methods in which to integrate DigiTrust as an identity provider.
 
-1. Spawn the DigiTrust javascript as part of an ad tag, and either synchronously or asynchronously call `getUser()`. See the [integration guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide) for guidance on how to do this.
-2. Rely on publishers to host and deploy the primary javascript, and call `DigiTrust.getUser()` if the `DigiTrust` namespace is present. We recommend the synchronous version of `getUser()` - which relies exclusively on cookies in the publisher domain - for low latency reads.
-3. Work with DigiTrust to receive a DNS CNAME for a subdomain of .digitru.st to gain direct access to read and write identity cookies. See the [Cookies for Platforms](https://github.com/digi-trust/dt-cdn/wiki/Cookies-for-Platforms) page for background on this approach.
-4. Integrate into user sync systems as an iframe to push DigiTrust identity into platform cookies or server side user storage. This approach is detailed below.
+While the number of publishers hosting and deploying the primary DigiTrust javascript continues to grow, the recommended implementation for platforms is to:
+
+1. Retrieve the DigiTrust ID via javascript where it exists by calling `DigiTrust.getUser()` when the `DigiTrust` namespace is present. We recommend the synchronous version of `getUser()` - which relies exclusively on cookies in the publisher domain - for low latency reads.
+2. If the ID does not exist, either:
+    1. Spawn the DigiTrust javascript as part of an ad tag, and either synchronously or asynchronously call `getUser()`. See the [integration guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide) for guidance on how to do this. OR;
+    2. Work with DigiTrust to receive a DNS CNAME for a subdomain of .digitru.st to gain direct access to read and write identity cookies. See the [Cookies for Platforms](https://github.com/digi-trust/dt-cdn/wiki/Cookies-for-Platforms) page for background on this approach.
+3. Integrate into user sync systems to push DigiTrust identity into platform cookies or server side user storage. This approach is detailed below. It is recommended for platforms to store the ID in their match tables to enable ID resolution and to gain insight into of coverage of the DigiTrust ID versus proprietary IDs. This will inform long-term decisioning to switch off user syncing with other DigiTrust members.
+4. Share the DigiTrust ID in an un-encrypted format with other DigiTrust members only. It may be shared with non-members in encrypted form but this is not essential. Exchanges and SSP’s should [decrypt the ID](https://github.com/digi-trust/dt-cdn/wiki/ID-encryption) and share it with DSPs and other partners in un-encrypted form. Details on how to share the ID via open RTB can be found on the [OpenRTB extension page](https://github.com/digi-trust/dt-cdn/wiki/OpenRTB-extension).
 
 ### User Sync
 
-In this approach, an ad tech provider deploys an invisible iframe broadly over their publisher base within an existing "user sync" infrastructure. This iframe would (1) source the DigiTrust javascript following the Integration Guide; (2) asynchronously read an encrypted ID (and privacy settings) via the javascript API; and (3) push the DigiTrust ID into platform cookie space or other user storage.
+In this approach, an ad tech provider deploys an invisible iframe broadly over their publisher base within an existing "user sync" infrastructure. This iframe would (1) source the DigiTrust javascript following the Integration Guide; (2) asynchronously read an encrypted ID (and privacy settings) via the javascript API; and (3) push the unencrypted DigiTrust ID into platform cookie space or other user storage.
 
 #### Example
 
@@ -22,8 +26,8 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
 ```
 <html>
  <body id="body-id">
-  <script src="https://cdn.digitru.st/prod/1.5.4/digitrust.js"
-          integrity="sha384-ORESZI2Wl4oA1cjHBOKKVPM5vVfO5i0sne0bvmFNPk2Tje0ApPEDPJUEcyOrZ5Jd"
+  <script src="https://cdn.digitru.st/prod/1.5.5/digitrust.js"
+          integrity="sha384-+KgyfgRyNhSffRdvvP/XA7LniTzjf0Ea41eRwv1kZ2PcQATiRNP6Rc0guNPRWv08"
           crossorigin="anonymous"></script>
   <script type="text/javascript">
    DigiTrust.initialize({
