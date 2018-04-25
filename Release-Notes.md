@@ -2,6 +2,10 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.9 | April 25, 2018 | [#49](https://github.com/digi-trust/dt-cdn/issues/49) | Remove rollbar |
+| 1.5.8 | April 5, 2018 | [#48](https://github.com/digi-trust/dt-cdn/issues/48) | Increase server side encryption rate |
+| 1.5.7 | April 3, 2018 | [#48](https://github.com/digi-trust/dt-cdn/issues/48) | Increase server side encryption rate |
+| 1.5.6 | March 29, 2018 | [#48](https://github.com/digi-trust/dt-cdn/issues/48) | Increase server side encryption rate |
 | 1.5.5 | January 21, 2018 | [#45](https://github.com/digi-trust/dt-cdn/issues/45) | Pub tag usability fix |
 | 1.5.4 | November 29, 2017 |  | Increase sample rate on [#43](https://github.com/digi-trust/dt-cdn/issues/43) from 0.0001 to 0.001 |
 | 1.5.3 | November 28, 2017 | [#43](https://github.com/digi-trust/dt-cdn/issues/43) | Prototype support for encryption on chrome/http content. Enabled at 0.01% |
