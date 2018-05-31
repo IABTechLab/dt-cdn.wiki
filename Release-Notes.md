@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.10 | May 31, 2018 | [#52](https://github.com/digi-trust/dt-cdn/issues/52) | GDPR compliance via CMP API |
 | 1.5.9 | April 25, 2018 | [#49](https://github.com/digi-trust/dt-cdn/issues/49) | Remove rollbar |
 | 1.5.8 | April 5, 2018 | [#48](https://github.com/digi-trust/dt-cdn/issues/48) | Increase server side encryption rate |
 | 1.5.7 | April 3, 2018 | [#48](https://github.com/digi-trust/dt-cdn/issues/48) | Increase server side encryption rate |
