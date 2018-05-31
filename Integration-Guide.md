@@ -55,19 +55,19 @@ Or programmatically added to the DOM
 
 Note that the recommended integration via `<script>` tag points to a "major release" version at `/prod/1/digitrust.min.js`. This path is subject to (non-breaking) changes as DigiTrust fixes bugs, adds minor features, etc.
 
-Alternatively publishers and platforms can link to a specific minor release at a path like `/prod/1.4.3/digitrust.min.js` (the contents of which will not change), and may also include [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes. SRI provides the guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow DigiTrust members to test and deploy a specific version with confidence that it will not change.
+Alternatively publishers and platforms can link to a specific minor release at a path like `/prod/1.5.10/digitrust.min.js` (the contents of which will not change), and may also include [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) attributes. SRI provides the guarantee (on browsers which support SRI) that the browser will not execute the resource if the contents (file hash) have changed. This is intended to allow DigiTrust members to test and deploy a specific version with confidence that it will not change.
 
 A tool like [SRI hash generator](https://www.srihash.org/) may be used to generate the appropriate hash value for the `integrity` attribute in an SRI deployment:
 
 ```
- <script src="https://cdn.digitru.st/prod/1.5.5/digitrust.min.js"
-         integrity="sha384-fVtBnyW3pcBbtXE1DOrvNn1YYQDbMoMqMwg6zn1bDip6TwComUFFYm7OOdeyFkJk"
+ <script src="https://cdn.digitru.st/prod/1.5.10/digitrust.min.js"
+         integrity="sha384-99dcl5Z7gfQ36+dHPs2ZK7UGCsuEGMWdaFutHYv50J+umR+qJgD7ma8daYUH9EQE"
          crossorigin="anonymous"></script>
 ```
 
 The cost of linking to a specific minor version is that from time to time we may ask (possibly very urgently) that you upgrade to a new version for specific bug fixes.
 
-**Critical**: note that in order to use SRI you _must_ link to a specific minor version (`/prod/1.5.5/digitrust.min.js` as in the example immediately above) rather than to a major version (such as `/prod/1/digitrust.min.js`) as the major version release is subject to change.
+**Critical**: note that in order to use SRI you _must_ link to a specific minor version (`/prod/1.5.10/digitrust.min.js` as in the example immediately above) rather than to a major version (such as `/prod/1/digitrust.min.js`) as the major version release is subject to change.
 
 ### API Behaviors
 
