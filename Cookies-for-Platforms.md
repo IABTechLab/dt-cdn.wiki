@@ -136,7 +136,7 @@ The following basic guidelines are provided for platforms using CNAME DNS delega
 3. A high quality source of random data should be used to produce ID values.
 4. Platforms will take responsibility to ensure compatibility via a test suite tbd.
 
-### Use Cases
+### Required Use Cases
 
 In order to use a .digitru.st subdomain, platforms will be expected to comply with an automated test suite. This suite covers approximately the following use cases
 
