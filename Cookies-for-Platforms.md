@@ -135,3 +135,12 @@ The following basic guidelines are provided for platforms using CNAME DNS delega
 2. Identity cookies should only be created and written to the browser when no existing cookie is present.
 3. A high quality source of random data should be used to produce ID values.
 4. Platforms will take responsibility to ensure compatibility via a test suite tbd.
+
+### Use Cases
+
+In order to use a .digitru.st subdomain, platforms will be expected to comply with an automated test suite. This suite covers approximately the following use cases
+
+1. no existing cookie present: a new cookie should be created
+2. existing (valid) cookie present: no cookie should be set in the response
+3. opt out cookie present: no cookie should be set
+4. badly formatted cookie present: a new cookie should be created
