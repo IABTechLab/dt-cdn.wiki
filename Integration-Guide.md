@@ -87,7 +87,7 @@ DigiTrust.initialize = function (options, callback) {
 | ---- | ----------- | ---- | -------- | ------- | ---------- |
 | member | Unique member identifier | string | yes | n/a | "nQjyizbdyF" |
 | site | A unique site identifier, such as the domain or an ad server ID | string | yes | n/a | "FL6whbX1IW" |
-| redirectsd | Whether or not link-rewriting behavior should be enabled to acquire a first party context (and write a cookie) | boolean | no | false | true |
+| redirects | Whether or not link-rewriting behavior should be enabled to acquire a first party context (and write a cookie) | boolean | no | false | true |
 | sample | Random sample rate at which behavior(s) should be enabled | float value between 0 and 1 | no | 1 | 0.25 |
 
 ## Third Party Integration
