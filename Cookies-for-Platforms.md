@@ -144,3 +144,5 @@ In order to use a .digitru.st subdomain, platforms will be expected to comply wi
 2. existing (valid) cookie present: no cookie should be set in the response
 3. opt out cookie present: no cookie should be set
 4. badly formatted cookie present: a new cookie should be created
+
+This test suite is currently best documented in [this set of unit tests](https://gist.github.com/samtingleff/e3004b92f180a3939f514e0b2f0e0fcb).
