@@ -26,8 +26,8 @@ The contents of this iframe would simply look for a DigiTrust identity and eithe
 ```
 <html>
  <body id="body-id">
-  <script src="https://cdn.digitru.st/prod/1.5.11/digitrust.js"
-          integrity="sha384-S5jjJ64r+FYig3t467WsMLTWPUUc4XFVsfXTTAcNIk8Cy399B9ZvbybV4wg7vRCN"
+  <script src="https://cdn.digitru.st/prod/1.5.14/digitrust.js"
+          integrity="sha384-incUD/TSe5hIsxOvk7KqCjsG86+rz8OOJNkGCGntwsjBCqyPTMJvv//ma4AMxz7f"
           crossorigin="anonymous"></script>
   <script type="text/javascript">
    DigiTrust.initialize({
