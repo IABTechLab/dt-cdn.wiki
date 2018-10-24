@@ -2,7 +2,8 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-| 1.5.14 | October 11, 2018 | [#61](https://github.com/digi-trust/dt-cdn/issues/61),[#62](https://github.com/digi-trust/dt-cdn/issues/62) | Automated CI/CD pipeline, tagged releases
+| 1.5.15 | October 24, 2018 | [#63](https://github.com/digi-trust/dt-cdn/issues/63),[#48](https://github.com/digi-trust/dt-cdn/issues/48) | Remove excess logging in `isMsCrypto()`; server encryption to 80% |
+| 1.5.14 | October 11, 2018 | [#61](https://github.com/digi-trust/dt-cdn/issues/61),[#62](https://github.com/digi-trust/dt-cdn/issues/62) | Automated CI/CD pipeline, tagged releases |
 | 1.5.11 | August 17, 2018 | [#47](https://github.com/digi-trust/dt-cdn/issues/47),[#54](https://github.com/digi-trust/dt-cdn/issues/54),[#55](https://github.com/digi-trust/dt-cdn/issues/55) | Fix encryption on safari, re-enable click redirects, redirects off by default |
 | 1.5.10 | May 31, 2018 | [#52](https://github.com/digi-trust/dt-cdn/issues/52) | GDPR compliance via CMP API |
 | 1.5.9 | April 25, 2018 | [#49](https://github.com/digi-trust/dt-cdn/issues/49) | Remove rollbar |
