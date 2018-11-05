@@ -2,7 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-| 1.5.16 | October 31, 2018 | [pr58(https://github.com/digi-trust/dt-cdn/pull/58),[pr64(https://github.com/digi-trust/dt-cdn/pull/64) | iframe support |
+| 1.5.16 | October 31, 2018 | [pr#58](https://github.com/digi-trust/dt-cdn/pull/58),[pr#64](https://github.com/digi-trust/dt-cdn/pull/64) | iframe support |
 | 1.5.15 | October 24, 2018 | [#63](https://github.com/digi-trust/dt-cdn/issues/63),[#48](https://github.com/digi-trust/dt-cdn/issues/48) | Remove excess logging in `isMsCrypto()`; server encryption to 80% |
 | 1.5.14 | October 11, 2018 | [#61](https://github.com/digi-trust/dt-cdn/issues/61),[#62](https://github.com/digi-trust/dt-cdn/issues/62) | Automated CI/CD pipeline, tagged releases |
 | 1.5.11 | August 17, 2018 | [#47](https://github.com/digi-trust/dt-cdn/issues/47),[#54](https://github.com/digi-trust/dt-cdn/issues/54),[#55](https://github.com/digi-trust/dt-cdn/issues/55) | Fix encryption on safari, re-enable click redirects, redirects off by default |
