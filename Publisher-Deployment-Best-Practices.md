@@ -2,7 +2,7 @@
 
 First please read through the entire [integration guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
 
-Publishers can deploy the primary DigiTrust Javascript directly on the page as a `<script>` element directly, using a CMS/tag manager, or programmatically via javascript. This should execute before any ad serving, allowing for ad tech platforms to access the DigiTrust ID via API. Instructions to implement DigiTrust as part of a pre-bid package can be found [at prebid.org](http://prebid.org/dev-docs/modules/digitrust.html).
+Publishers can deploy the primary DigiTrust Javascript directly on the page as a `<script>` element, using a CMS/tag manager, or programmatically via javascript. This should execute before any ad serving, allowing for ad tech platforms to access the DigiTrust ID via API. Instructions to implement DigiTrust as part of a pre-bid package can be found [at prebid.org](http://prebid.org/dev-docs/modules/digitrust.html).
 
 The expected process for a publisher integration is the following
 
