@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.17 | November 20, 2018 || This is a feature-free code restructuring and cleanup release. The script design now uses the same digitrust.js file for both the publisher side code and within the digitrust domain frame (dt.html).|
 | 1.5.16 | October 31, 2018 | [pr#58](https://github.com/digi-trust/dt-cdn/pull/58),[pr#64](https://github.com/digi-trust/dt-cdn/pull/64) | Support for reading DigiTrust IDs from within ad serving iframes. Host page sends sync message to all nested digitrust iframes to sync id. |
 | 1.5.15 | October 24, 2018 | [#63](https://github.com/digi-trust/dt-cdn/issues/63),[#48](https://github.com/digi-trust/dt-cdn/issues/48) | Remove excess logging in `isMsCrypto()`; server encryption to 80% |
 | 1.5.14 | October 11, 2018 | [#61](https://github.com/digi-trust/dt-cdn/issues/61),[#62](https://github.com/digi-trust/dt-cdn/issues/62) | Automated CI/CD pipeline, tagged releases |
