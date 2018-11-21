@@ -2,7 +2,7 @@
 
 A single cookie named `DigiTrust.v1.identity` is used to encode the anonymous DigiTrust identifier and associated data. The attributes of this object are described below.
 
-This cookie is written to the `.digitru.st` domain. While it is not expected, it is possible to see another cookie of the same name written to a `.digitru.st` subdomain such as `cdn.digitru.st`. Care should be token to read both cookies when this occurs and choose appropriately, looking for the unencrypted version (likely where the `keyv` field is not present).
+This cookie is written to the `.digitru.st` domain. While it is not expected, it is possible to see another cookie of the same name written to a `.digitru.st` subdomain such as `cdn.digitru.st`.
 
 Note that the object described here represents the "private" cookie exposed only to platform members via CNAME DNS delegation. It differs in important ways from the "public" cookie and Identity Object which is described in the [Integration Guide](https://github.com/digi-trust/dt-cdn/wiki/Integration-Guide).
 
