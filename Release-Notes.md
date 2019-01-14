@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+|1.5.20  | Jan 15, 2019 || Release 1.5.20 fixes an issue with getting the DigiTrust ID value from the client-side API DigiTrust.getUser. This release or newer should be used for any third party identity system integrations.
 | 1.5.18 | November 20, 2018 || This is a feature-free code restructuring and cleanup release. The script design now uses the same digitrust.js file for both the publisher side code and within the digitrust domain frame (dt.html).|
 | 1.5.16 | October 31, 2018 | [pr#58](https://github.com/digi-trust/dt-cdn/pull/58),[pr#64](https://github.com/digi-trust/dt-cdn/pull/64) | Support for reading DigiTrust IDs from within ad serving iframes. Host page sends sync message to all nested digitrust iframes to sync id. |
 | 1.5.15 | October 24, 2018 | [#63](https://github.com/digi-trust/dt-cdn/issues/63),[#48](https://github.com/digi-trust/dt-cdn/issues/48) | Remove excess logging in `isMsCrypto()`; server encryption to 80% |
