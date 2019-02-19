@@ -1,6 +1,7 @@
 # DigiTrust Apps
 
 **Note that this is a draft spec.**
+Apps has been deprecated and removed from the DigiTrust Library. This page will be removed soon.
 
 ## Overview
 
