@@ -2,7 +2,8 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-| 1.5.22 | February 28, 2019 | | attempting to fix issue with redirects |
+| 1.5.24 | March 1, 2019 | | resolved isolated issue with redirects |
+| 1.5.22 | February 28, 2019 | | attempting to fix isolated issue with redirects |
 | 1.5.21 | January 24, 2019 | | add a path cmp-iframe.html to support cmp integration |
 | 1.5.20  | January 15, 2019 | | Release 1.5.20 fixes an issue with getting the DigiTrust ID value from the client-side API DigiTrust.getUser. This release or newer should be used for any third party identity system integrations.
 | 1.5.18 | November 20, 2018 | This is a feature-free code restructuring and cleanup release. The script design now uses the same digitrust.js file for both the publisher side code and within the digitrust domain frame (dt.html).|
