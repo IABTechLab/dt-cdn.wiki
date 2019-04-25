@@ -2,7 +2,7 @@
 
 ### OpenRTB 2.X
 
-The unencrypted construction (first, below) is generally preferred.
+The unencrypted construction (first, below) is preferred and in use at most exchanges.
 
 Note that if the `keyv` parameter is present, the `id` value is expected to be encrypted. If `keyv` is not present the `id` field should be unencrypted and may only be sent to known DigiTrust members in good standing.
 
