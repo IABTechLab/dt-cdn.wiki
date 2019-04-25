@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.31 | April 25, 2019 | [#66](https://github.com/digi-trust/dt-cdn/issues/66) | avoid link redirects on `javascript:` links |
 | 1.5.24 | March 1, 2019 | | resolved isolated issue with redirects |
 | 1.5.22 | February 28, 2019 | | attempting to fix isolated issue with redirects |
 | 1.5.21 | January 24, 2019 | | add a path cmp-iframe.html to support cmp integration |
