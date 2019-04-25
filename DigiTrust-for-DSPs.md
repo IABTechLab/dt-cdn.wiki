@@ -11,7 +11,7 @@ We expect that this would necessitate
 
 In most cases we think the goal should be to resolve a user record _directly_ from a `DTID` value (`DigiTrust ID` -> `{user data}` rather than `DigiTrust ID` -> `Proprietary ID` -> `{user data}`); to treat a DigiTrust ID similarly to IDFA or other proprietary identity system.
 
-The preferred mechanism to integrate DigiTrust into user sync systems is to use a .digitru.st subdomain (assigned via DNS CNAME) and the DSP to self-manage the infrastructure.
+Because of budget and staffing limitations, DigiTrust does not operate large scale user sync infrastructure. As a result, the preferred mechanism to integrate DigiTrust into user sync systems is to use a .digitru.st subdomain assigned via DNS CNAME to self-managed infrastructure.
 
 Additionally DSPs may choose to build a `DTID` -> `{user data}` index using observed RTB requests.
 
