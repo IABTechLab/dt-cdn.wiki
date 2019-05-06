@@ -1,6 +1,7 @@
 Please see our child pages
 
 * [DigiTrust for Publishers](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-Publishers)
+* [DigiTrust for DMPs](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-DMPs)
 * [DigiTrust for DSPs](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-DSPs)
 * [DigiTrust for Exchanges](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-Exchanges)
 
