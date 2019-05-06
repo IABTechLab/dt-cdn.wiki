@@ -10,7 +10,7 @@ We expect that this would necessitate
 
 User sync is used to achieve the goal of high match rates on eligible devices.
 
-Most DMPs have a server-side user database to store partner identities. DMPs are expected to user sync with DigiTrust in much the same way with the difference that DigiTrust does not operate a high scale sync service.
+Most DMPs have a server-side user database to store partner identities. DMPs are expected to user sync with DigiTrust in much the same way with the difference that DigiTrust does not operate a high scale sync service (or have an inventory footprint for initiation).
 
 Instead, we will assign a .digitru.st subdomain (`dmp-name.digitru.st`) via DNS CNAME to self-managed infrastructure. On this subdomain the DMP has direct read and write access to cookies and can transfer ID values into an existing user store.
 
