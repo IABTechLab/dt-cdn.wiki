@@ -1,6 +1,6 @@
 ## Integration Process
 
-For our purposes a publisher is a producer of web content with ties into the programmatic ecosystem who would like to support the DigiTrust mission to reduce third party pixels.
+For our purposes a publisher is a producer of web content who licenses third-party vendors for data collection, real-time bidding, etc. instead of building their own platform. If you have built your own platform, which necessitates user syncing with other platforms, then you may wish to also read the documentation [for exchanges](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-Exchanges).
 
 In some cases this may not actually represent the actual publisher but rather a representative acting on their behalf with an ability to modify pages through an ad server or tag manager.
 
@@ -17,7 +17,7 @@ A publisher integration is approximately three steps
 4. **Publisher** will update your privacy policy and (if applicable) your cookie notice.
 5. **DigiTrust** will then (optionally, at your request) review the technical integration on a publicly visible test page, and your privacy policy updates.
 6. **DigiTrust** will assign and provide you with a member ID and site ID for a production deployment.
-7. **Publisher** will alert their ad technology platforms that they’ve deployed DigiTrust, and request that the platforms begin passing the encrypted ID within every bid request. This word-of-mouth support is critical for the industry adoption that will ultimately benefit Publishers with increased yield and reduced third-party requests (ID syncs) on your pages. A full list of members and their deployment status can be found [here](http://www.digitru.st/member-status/).
+7. **Publisher** will alert their ad technology platforms that they’ve deployed DigiTrust, and request that the platforms begin passing the encrypted ID within every bid request (exchanges) and in any authorized data collection events (DMPs). This word-of-mouth support is critical for the industry adoption that will ultimately benefit Publishers with increased yield and reduced third-party requests (ID syncs) on your pages. A full list of members and their deployment status can be found [here](http://www.digitru.st/member-status/).
 8. As the ID gains broader coverage through publisher and platform deployments, publishers should align with their platform partners on a date to switch off user ID syncs. This should happen when the platform sees broader coverage of the DigiTrust ID than their proprietary ID.
 
 ### Client Integration
