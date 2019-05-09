@@ -54,11 +54,17 @@ The received `dtid` query parameter will be an encrypted `DTID` value (`Vb0YJIxT
 
 The mechanics of each DMP integration will be unique to the DMP. However, a DSP can plan to receive targeting data which is indexed by an unencrypted `DTID`.
 
-For example, in tsv format:
+For example, in json format:
 
 ```
-dtid	segment-id-list
-YQdAGtFkT1E=	24359,9534543
+[
+ {
+  "user":"oIB0sw9b77k=",
+  "segments": [
+   1234, 5678, 9012, 3456, 7890
+  ]
+ }
+]
 ```
 
 ### RTB
