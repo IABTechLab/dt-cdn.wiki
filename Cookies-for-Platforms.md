@@ -131,11 +131,12 @@ eyJpZCI6InFDajlwZlNiRXVnPSIsInZlcnNpb24iOjIsInByb2R1Y2VyIjoiMUNyc2RVTkFvNiIsInBy
 
 The following basic guidelines are provided for platforms using CNAME DNS delegation.
 
-1. Expect to support https on the .digitru.st subdomain in addition to http.
-2. Ensure that deserialization will not break if new attributes are introduced to the Identity Object.
-3. Identity cookies should only be created and written to the browser when no existing cookie is present.
-4. A high quality source of random data should be used to produce ID values.
-5. Platforms will take responsibility to ensure compatibility via a test suite tbd.
+1. Please do not set any additional cookies on the .digitru.st top-level domain or on a subdomain.
+2. Expect to support https on the .digitru.st subdomain in addition to http.
+3. Ensure that deserialization will not break if new attributes are introduced to the Identity Object.
+4. Identity cookies should only be created and written to the browser when no existing cookie is present.
+5. A high quality source of random data should be used to produce ID values.
+6. Platforms will take responsibility to ensure compatibility via a test suite tbd.
 
 ### Required Use Cases
 
