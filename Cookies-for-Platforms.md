@@ -52,7 +52,7 @@ JSON.parse(atob(decodeURIComponent(value)))
 }
 ```
 
-This will take the following value when encoded as the `DigiTrust.v1.Identity` cookie.
+This will take the following value when encoded as the `DigiTrust.v1.identity` cookie.
 ```
 eyJpZCI6Imp5RUIyVUhTakxvPSIsInZlcnNpb24iOjIsInByb2R1Y2VyIjoiMUNyc2RVTkFvNiIsInByaXZhY3kiOnsib3B0b3V0IjpmYWxzZX19
 ```
