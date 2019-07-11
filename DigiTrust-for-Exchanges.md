@@ -34,7 +34,7 @@ if (DigiTrust && DigiTrust.getUser) {
 // include both as query parameters in an ad request
 ```
 
-Prebid.js adapters may use either this API or - soon - the prebid [User ID Module](https://github.com/prebid/Prebid.js/pull/3424) which will be supported in [PR #3739](https://github.com/prebid/Prebid.js/pull/3739).
+Prebid.js bid adapters may use either this API (which is exposed by our prebid module) or our prebid User ID module directly. See the [PR for the Rubicon Project adapter](https://github.com/prebid/Prebid.js/pull/3935) as an example.
 
 #### References
 
