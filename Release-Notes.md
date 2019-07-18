@@ -2,7 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
-|1.5.34 | July 16, 2019 | | Support for SameSite=none within cookies for better 3rd party cookie handling, Improved detection of Safari based browsers, Migration to the Jest unit test framework | 
+|1.5.35 | July 18, 2019 | | Support for SameSite=none within cookies for better 3rd party cookie handling, Improved detection of Safari based browsers, Migration to the Jest unit test framework, fix for iFrame connection error | 
 | 1.5.33 | May 10, 2019 | | This release addresses an issue in the redirect sequence used in a small set of browsers to generate and set the DigiTrust cookie. It removes an endless redirect caused when the browser refuses to accept and set the DigiTrust identity cookie |
 | 1.5.31 | April 25, 2019 | [#66](https://github.com/digi-trust/dt-cdn/issues/66) | avoid link redirects on `javascript:` links |
 | 1.5.24 | March 1, 2019 | | resolved isolated issue with redirects |
