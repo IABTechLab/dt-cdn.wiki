@@ -1,6 +1,6 @@
 ## Integration Process
 
-For our purposes a publisher is a producer of web content who licenses third-party vendors for data collection, real-time bidding, etc. instead of building their own platform. If you have built your own platform, which necessitates user syncing with other platforms, then you may wish to also read the documentation [for exchanges](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-Exchanges).
+For our purposes a publisher is a producer of web content who licenses third-party vendors for data collection, real-time bidding, etc. instead of building their own platform. If you have built your own platform which necessitates user syncing with other platforms you may wish to also read the documentation [for exchanges](https://github.com/digi-trust/dt-cdn/wiki/DigiTrust-for-Exchanges).
 
 In some cases this may not actually represent the actual publisher but rather a representative acting on their behalf with an ability to modify pages through an ad server or tag manager.
 
