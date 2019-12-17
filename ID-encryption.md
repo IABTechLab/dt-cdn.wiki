@@ -1,6 +1,6 @@
 ## Background
 
-DigiTrust IDs are encrypted using 2048 bit RSA keys. Keys are expected to cycle approximately each month via an API which is tbd as of September 2018.
+DigiTrust IDs are encrypted using 2048 bit RSA keys. Keys are expected to cycle approximately each month via an API which is tbd as of September 2019.
 
 At launch, the public key exists in a javascript resource on the DigiTrust CDN. Members will receive the version 1 (which is announced in the js as version 4) private key via a secure channel. The expectation is that decryption is a strictly server side operation and that members will never expose private keys in the browser.
 
