@@ -2,6 +2,7 @@
 
 | Version | Date | Ticket(s) | Notes |
 | ------- | ---- | --------- | ----- |
+| 1.5.41 | Jan 8, 2020 | | Reduce log warning from dt iFrame when called from non-ssl site so does not show in console logs without debug call. |
 | 1.5.40 | Dec 16, 2019 | | Adding production debugging capabilities; limit cookie lifetime to one year. |
 |1.5.37 | Sept 23, 2019 | | Bug fix. Remove superfluous error log statement that shows up in some browsers during initialization. | 
 |1.5.36 | Sept 12, 2019 | | Configuration loader changes. Implement incremental config loading to reduce package size. Expand supported initializer configuration overrides. | 
